@@ -1,0 +1,6 @@
+basalt: FileExpertSource: allocating 0.44 GiB page-locked cache complement
+basalt: FileExpertSource: cache complement: allocation 0.0 s, registration 0.1 s, 0.47 GB read in the start's pass (unbuffered)
+basalt: FileExpertSource: mapped pinned cache complement ready: resident 0.44 GiB, pinned 0.44 GiB in 0 s; page-locked and mapped
+basalt: FileExpertSource: 1 of the prompt path's 1 lendable slots keep their experts in RAM too
+file_expert_repin_test: PASS
+repin rc=0

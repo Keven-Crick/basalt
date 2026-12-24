@@ -1,0 +1,67 @@
+revision e2851dca6f48bc9b77644cf0841c9ca367433f0d
+ctest --test-dir build --output-on-failure -L cpu -R '^(inkling2_.*|adapter_registry_test|peer_take_test|share_rates_test|flag_rules_test|tier_policy_test|multi_gpu_test|gpu_check_test|memory_plan_test|spec_tests|program_header_tests|kernels_header_tests|nvfp4_format_test|model_layering)$'
+Test project build
+      Start   8: inkling2_pretok_test
+ 1/27 Test   #8: inkling2_pretok_test ................   Passed    0.00 sec
+      Start   9: inkling2_tokenizer_test
+ 2/27 Test   #9: inkling2_tokenizer_test .............***Skipped   0.00 sec
+      Start  10: inkling2_walk_test
+ 3/27 Test  #10: inkling2_walk_test ..................   Passed    0.01 sec
+      Start  11: inkling2_spill_test
+ 4/27 Test  #11: inkling2_spill_test .................   Passed    0.05 sec
+      Start  12: inkling2_peer_prefill_arena_test
+ 5/27 Test  #12: inkling2_peer_prefill_arena_test ....   Passed    0.00 sec
+      Start  13: inkling2_loan_layout_test
+ 6/27 Test  #13: inkling2_loan_layout_test ...........   Passed    0.00 sec
+      Start  14: inkling2_copy_heat_test
+ 7/27 Test  #14: inkling2_copy_heat_test .............   Passed    0.00 sec
+      Start  15: inkling2_wide_chunk_test
+ 8/27 Test  #15: inkling2_wide_chunk_test ............   Passed    0.00 sec
+      Start  16: inkling2_fill_drain_test
+ 9/27 Test  #16: inkling2_fill_drain_test ............   Passed    0.00 sec
+      Start  17: inkling2_window_plan_test
+10/27 Test  #17: inkling2_window_plan_test ...........   Passed    0.00 sec
+      Start  18: inkling2_slices_test
+11/27 Test  #18: inkling2_slices_test ................   Passed    0.00 sec
+      Start  19: inkling2_expert_map_test
+12/27 Test  #19: inkling2_expert_map_test ............   Passed    0.00 sec
+      Start  20: inkling2_vision_test
+13/27 Test  #20: inkling2_vision_test ................   Passed    0.02 sec
+      Start  24: adapter_registry_test
+14/27 Test  #24: adapter_registry_test ...............   Passed    0.00 sec
+      Start  29: peer_take_test
+15/27 Test  #29: peer_take_test ......................   Passed    0.02 sec
+      Start  30: share_rates_test
+16/27 Test  #30: share_rates_test ....................   Passed    0.00 sec
+      Start  32: model_layering
+17/27 Test  #32: model_layering ......................   Passed    2.90 sec
+      Start  42: flag_rules_test
+18/27 Test  #42: flag_rules_test .....................   Passed    0.05 sec
+      Start 135: tier_policy_test
+19/27 Test #135: tier_policy_test ....................   Passed    0.01 sec
+      Start 163: multi_gpu_test
+20/27 Test #163: multi_gpu_test ......................   Passed    0.01 sec
+      Start 165: gpu_check_test
+21/27 Test #165: gpu_check_test ......................   Passed    0.02 sec
+      Start 166: memory_plan_test
+22/27 Test #166: memory_plan_test ....................   Passed    0.01 sec
+      Start 202: spec_tests
+23/27 Test #202: spec_tests ..........................   Passed    0.11 sec
+      Start 205: program_header_tests
+24/27 Test #205: program_header_tests ................   Passed    0.03 sec
+      Start 206: kernels_header_tests
+25/27 Test #206: kernels_header_tests ................   Passed    4.42 sec
+      Start 223: nvfp4_format_test
+26/27 Test #223: nvfp4_format_test ...................   Passed    0.05 sec
+      Start 266: inkling2_native_expert_cpu_parity
+27/27 Test #266: inkling2_native_expert_cpu_parity ...   Passed    3.88 sec
+
+100% tests passed out of 27
+
+Label Time Summary:
+cpu    =  11.64 sec*proc (27 tests)
+
+Total Test time (real) =  11.66 sec
+
+The following tests did not run:
+	  9 - inkling2_tokenizer_test (Skipped)

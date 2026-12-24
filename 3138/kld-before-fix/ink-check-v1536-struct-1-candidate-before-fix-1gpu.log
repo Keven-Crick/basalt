@@ -1,0 +1,289 @@
+out/candidate-before-fix/bin/basalt --model Inkling-2-Mini-Uncensored-NVFP4-MX8-DFlash2.basalt --tokens-file results/check-prompt-struct.txt --max-new 128 --diag-gpu-check --diag-gpu-ref results/check-struct.trace --max-context 262144 --kv int8 --spec 8 --vram-reserve-mib 1536 --ram-reserve-mib 2048 --gpu 0
+gpu check: 128 steps, 128 bitwise equal, greedy identical, max |dlogit| 0, KLD 0 (max step 0), top-1 100.00%: BITWISE
+basalt: system: Linux, CUDA driver 13.2 / runtime 13.0
+basalt: gpus: RTX 5070 Ti (nvidia-smi 1)
+basalt load: planning
+basalt inkling2: VRAM reserve: 1536 MiB (--vram-reserve-mib)
+basalt inkling2: drafter head: 32768 of 200058 tokens (out/candidate-before-fix/data/draft-vocab/inkling2-dflash2.txt)
+basalt inkling2: drafter: DFlash 2, 5 non-causal sliding-window layers (window 2048) reading target visits 5, 23, 41, 0.49 GiB on the GPU (NVFP4 block/head/KV planes, Q8 convs & fc, rank-256 selector)
+basalt inkling2: card plan: 13.38 GiB free; experts 14.62 GiB, the slots' own 0.01 GiB (12.5 MiB each), shared and spare 3.46 GiB, the least pool 4.67 GiB
+basalt inkling2: experts: 2104 of 3072 in RAM (10.42 GiB, the least routed by the profile), 5.12 GiB on the card with 940 MiB of prompt staging, so --max-context 262144 fits
+basalt inkling2: KV pool: 4876 MiB, 262144 positions across the 1 slot (262144 a slot when all are full; one slot can reach 262144)
+basalt inkling2: weights on the GPU: dense 1.14 GiB, experts 4.18 GiB; the embedding in host memory (0.86 GiB)
+basalt inkling2: experts in RAM run on the CPU: 5 pool workers
+basalt inkling2: projection fill: 0 blocks
+basalt load: total 18481705632
+basalt load: weights 0 18481705632
+basalt load: share cuda0 0 6169456800
+basalt load: share ram 0 12312248832
+basalt load: stages cuda0, ram
+basalt load: into cuda0
+basalt load: weights 2228224 18481705632
+basalt load: share cuda0 2228224 6169456800
+basalt load: weights 191102976 18481705632
+basalt load: share cuda0 40108032 6169456800
+basalt load: weights 382205952 18481705632
+basalt load: share cuda0 80216064 6169456800
+basalt load: weights 575537152 18481705632
+basalt load: share cuda0 122552320 6169456800
+basalt load: weights 764411904 18481705632
+basalt load: share cuda0 160432128 6169456800
+basalt load: weights 959971328 18481705632
+basalt load: share cuda0 204996608 6169456800
+basalt load: weights 1153302528 18481705632
+basalt load: share cuda0 247332864 6169456800
+basalt load: weights 1347520512 18481705632
+basalt load: share cuda0 289669120 6169456800
+basalt load: weights 1532691760 18481705632
+basalt load: share cuda0 320864256 6169456800
+basalt load: weights 1720606528 18481705632
+basalt load: share cuda0 360972288 6169456800
+basalt load: weights 1906293072 18481705632
+basalt load: share cuda0 398852096 6169456800
+basalt load: weights 2091957072 18481705632
+basalt load: share cuda0 441188352 6169456800
+basalt load: weights 2279881056 18481705632
+basalt load: share cuda0 481305600 6169456800
+basalt load: weights 2467834304 18481705632
+basalt load: share cuda0 579679008 6169456800
+basalt load: weights 2654100720 18481705632
+basalt load: share cuda0 680844576 6169456800
+basalt load: weights 2841318720 18481705632
+basalt load: share cuda0 774003744 6169456800
+basalt load: weights 3033599248 18481705632
+basalt load: share cuda0 872225440 6169456800
+basalt load: weights 3221202848 18481705632
+basalt load: share cuda0 947854240 6169456800
+basalt load: weights 3408923488 18481705632
+basalt load: share cuda0 1045995040 6169456800
+basalt load: weights 3594989360 18481705632
+basalt load: share cuda0 1138002080 6169456800
+basalt load: weights 3786663680 18481705632
+basalt load: share cuda0 1235617568 6169456800
+basalt load: weights 3972060080 18481705632
+basalt load: share cuda0 1335913120 6169456800
+basalt load: weights 4157824128 18481705632
+basalt load: share cuda0 1463450272 6169456800
+basalt load: weights 4344915232 18481705632
+basalt load: share cuda0 1605751456 6169456800
+basalt load: weights 4531153568 18481705632
+basalt load: share cuda0 1729283904 6169456800
+basalt load: weights 4719271232 18481705632
+basalt load: share cuda0 1854695680 6169456800
+basalt load: weights 4907388896 18481705632
+basalt load: share cuda0 1971149472 6169456800
+basalt load: weights 5095506560 18481705632
+basalt load: share cuda0 2101040240 6169456800
+basalt load: weights 5283624224 18481705632
+basalt load: share cuda0 2226452016 6169456800
+basalt load: weights 5471741888 18481705632
+basalt load: share cuda0 2347384800 6169456800
+basalt load: weights 5659859552 18481705632
+basalt load: share cuda0 2468317584 6169456800
+basalt load: weights 5847977216 18481705632
+basalt load: share cuda0 2589250368 6169456800
+basalt load: weights 6036094880 18481705632
+basalt load: share cuda0 2719141136 6169456800
+basalt load: weights 6224212544 18481705632
+basalt load: share cuda0 2840073920 6169456800
+basalt load: weights 6412330208 18481705632
+basalt load: share cuda0 2965485696 6169456800
+basalt load: weights 6600447872 18481705632
+basalt load: share cuda0 3086418480 6169456800
+basalt load: weights 6788565536 18481705632
+basalt load: share cuda0 3207351264 6169456800
+basalt load: weights 6976683200 18481705632
+basalt load: share cuda0 3332763040 6169456800
+basalt load: weights 7164800864 18481705632
+basalt load: share cuda0 3458174816 6169456800
+basalt load: weights 7352918528 18481705632
+basalt load: share cuda0 3574628608 6169456800
+basalt load: weights 7541036192 18481705632
+basalt load: share cuda0 3695561392 6169456800
+basalt load: weights 7729153856 18481705632
+basalt load: share cuda0 3816494176 6169456800
+basalt load: weights 7917271520 18481705632
+basalt load: share cuda0 3941905952 6169456800
+basalt load: weights 8105389184 18481705632
+basalt load: share cuda0 4062838736 6169456800
+basalt load: weights 8293506848 18481705632
+basalt load: share cuda0 4188250512 6169456800
+basalt load: weights 8481624512 18481705632
+basalt load: share cuda0 4309183296 6169456800
+basalt load: weights 8669742176 18481705632
+basalt load: share cuda0 4434595072 6169456800
+basalt load: weights 8857859840 18481705632
+basalt load: share cuda0 4555527856 6169456800
+basalt load: weights 9045977504 18481705632
+basalt load: share cuda0 4671981648 6169456800
+basalt load: weights 9234095168 18481705632
+basalt load: share cuda0 4792914432 6169456800
+basalt load: weights 9422212832 18481705632
+basalt load: share cuda0 4909368224 6169456800
+basalt load: weights 9610330496 18481705632
+basalt load: share cuda0 5030301008 6169456800
+basalt load: weights 9798448160 18481705632
+basalt load: share cuda0 5151233792 6169456800
+basalt load: weights 9986565824 18481705632
+basalt load: share cuda0 5276645568 6169456800
+basalt load: weights 10174683488 18481705632
+basalt load: share cuda0 5406536336 6169456800
+basalt load: weights 10362801152 18481705632
+basalt load: share cuda0 5536427104 6169456800
+basalt load: weights 10550918816 18481705632
+basalt load: share cuda0 5666317872 6169456800
+basalt load: weights 10739036480 18481705632
+basalt load: share cuda0 5796208640 6169456800
+basalt load: weights 10931632784 18481705632
+basalt load: share cuda0 5939536032 6169456800
+basalt load: weights 11120496448 18481705632
+basalt load: share cuda0 6079130784 6169456800
+basalt load: share cuda0 6169456800 6169456800
+basalt load: into ram
+basalt loader: the cards' share is read (6.15 GiB in 4.6 s); RAM next
+basalt load: weights 11309360288 18481705632
+basalt load: share ram 5139903488 12312248832
+basalt load: weights 11497477952 18481705632
+basalt load: share ram 5328021152 12312248832
+basalt load: weights 11685595616 18481705632
+basalt load: share ram 5516138816 12312248832
+basalt load: weights 11873713280 18481705632
+basalt load: share ram 5704256480 12312248832
+basalt load: weights 12061830944 18481705632
+basalt load: share ram 5892374144 12312248832
+basalt load: weights 12249948608 18481705632
+basalt load: share ram 6080491808 12312248832
+basalt load: weights 12438066272 18481705632
+basalt load: share ram 6268609472 12312248832
+basalt load: weights 12626183936 18481705632
+basalt load: share ram 6456727136 12312248832
+basalt load: weights 12814301600 18481705632
+basalt load: share ram 6644844800 12312248832
+basalt load: weights 13002419264 18481705632
+basalt load: share ram 6832962464 12312248832
+basalt load: weights 13190536928 18481705632
+basalt load: share ram 7021080128 12312248832
+basalt load: weights 13378654592 18481705632
+basalt load: share ram 7209197792 12312248832
+basalt load: weights 13566772256 18481705632
+basalt load: share ram 7397315456 12312248832
+basalt load: weights 13754889920 18481705632
+basalt load: share ram 7585433120 12312248832
+basalt load: weights 13943007584 18481705632
+basalt load: share ram 7773550784 12312248832
+basalt load: weights 14131125248 18481705632
+basalt load: share ram 7961668448 12312248832
+basalt load: weights 14319242912 18481705632
+basalt load: share ram 8149786112 12312248832
+basalt load: weights 14507360576 18481705632
+basalt load: share ram 8337903776 12312248832
+basalt load: weights 14706561696 18481705632
+basalt load: share ram 8537104896 12312248832
+basalt load: weights 14902573728 18481705632
+basalt load: share ram 8733116928 12312248832
+basalt load: weights 15098585760 18481705632
+basalt load: share ram 8929128960 12312248832
+basalt load: weights 15290637984 18481705632
+basalt load: share ram 9121181184 12312248832
+basalt load: weights 15477021344 18481705632
+basalt load: share ram 9307564544 12312248832
+basalt load: weights 15672324768 18481705632
+basalt load: share ram 9502867968 12312248832
+basalt load: weights 15871525536 18481705632
+basalt load: share ram 9702068736 12312248832
+basalt load: weights 16068246176 18481705632
+basalt load: share ram 9898789376 12312248832
+basalt load: weights 16264612512 18481705632
+basalt load: share ram 10095155712 12312248832
+basalt load: weights 16462750368 18481705632
+basalt load: share ram 10293293568 12312248832
+basalt load: weights 16664076960 18481705632
+basalt load: share ram 10494620160 12312248832
+basalt load: weights 16857608864 18481705632
+basalt load: share ram 10688152064 12312248832
+basalt load: weights 17047180960 18481705632
+basalt load: share ram 10877724160 12312248832
+basalt load: weights 17241775776 18481705632
+basalt load: share ram 11072318976 12312248832
+basalt load: weights 17429930656 18481705632
+basalt load: share ram 11260473856 12312248832
+basalt load: weights 17626651296 18481705632
+basalt load: share ram 11457194496 12312248832
+basalt load: weights 17827977888 18481705632
+basalt load: share ram 11658521088 12312248832
+basalt load: weights 18015069856 18481705632
+basalt load: share ram 11845613056 12312248832
+basalt load: weights 18210727584 18481705632
+basalt load: share ram 12041270784 12312248832
+basalt load: weights 18402779808 18481705632
+basalt load: share ram 12233323008 12312248832
+basalt load: share ram 12312248832 12312248832
+basalt inkling2: attention slices 52 (SMs 70, resident 2/3)
+basalt inkling2: INT8 MMA CUDA0 singleton/all plan=direct stages=0 shared=29888B resident=3 CTAs/SM slots=210
+basalt inkling2: INT8 MMA CUDA0 narrow/L2 plan=ping-pong-ring stages=2 shared=46784B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 narrow/streaming plan=ping-pong-ring stages=2 shared=46784B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 one-slab/L2 plan=ping-pong-ring stages=2 shared=46784B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 one-slab/streaming plan=ping-pong-ring stages=2 shared=46784B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 two-slab/L2 plan=ring stages=2 shared=41728B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 two-slab/streaming plan=ring stages=2 shared=41728B resident=2 CTAs/SM slots=140
+basalt inkling2: drafter: DFlash 2 block products in NVFP4 planes, 158.9 MiB freed
+basalt inkling2: elastic spill: 1125 of 2104 RAM experts copied back to the card (5.41 GiB), 7335 -> 1795 MiB free; they go back to RAM, the least routed first, as a conversation's caches grow
+basalt inkling2: probe placement: startup: 2104 spilled, 0 on the peer, 1125 copied to the main card (0 of them also on the peer), 979 only in RAM: 0 from the hottest quarter, hottest rank 1125, mean rank 1614
+basalt inkling2: elastic spill: startup; expert copies 0 -> 1125 (0 loaned after); 1795 MiB free, 5540.00 MiB paid mapped, 0.00 MiB to map; copy set fe816d4336cd48ff
+basalt load: weights 18481705632 18481705632
+basalt inkling2: probe placement: serving start: 2104 spilled, 0 on the peer, 1125 copied to the main card (0 of them also on the peer), 979 only in RAM: 0 from the hottest quarter, hottest rank 1125, mean rank 1614
+basalt inkling2: elastic spill: serving start; expert copies 1125 -> 1125 (0 loaned after); 1795 MiB free, 5540.00 MiB paid mapped, 0.00 MiB to map; copy set fe816d4336cd48ff
+basalt inkling2: probe prefill: layer 0 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 1 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 2 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 3 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 4 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 5 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 6 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 7 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 8 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 9 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 10 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 11 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 12 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 13 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 14 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 15 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 16 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 17 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 6 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 7 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 8 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 9 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 10 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 11 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 12 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 13 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 14 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 15 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 16 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 17 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 6 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 7 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 8 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 9 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 10 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 11 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 12 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 13 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 14 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 15 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 16 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 17 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 18 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 19 NVFP4 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_fp4 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 20 MXFP8 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_mxfp8 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 21 MXFP8 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_mxfp8 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 22 MXFP8 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_mxfp8 | peer cc 0 none rows 0
+basalt inkling2: probe prefill: layer 23 MXFP8 rows 111 peer holds 0 takes 0 arena 0 | main cc 12 experts_mxfp8 | peer cc 0 none rows 0
+basalt inkling2: probe placement: prompt loan at 143: 2104 spilled, 0 on the peer, 1531 copied to the main card (0 of them also on the peer), 573 only in RAM: 0 from the hottest quarter, hottest rank 1531, mean rank 1817
+basalt inkling2: elastic spill: prompt loan at 143; expert copies 1125 -> 1531 (406 loaned after); 1617 MiB free, 5540.00 MiB paid mapped, 0.00 MiB to map; copy set 7692942a79131635
+basalt inkling2: experts: 49152 decode lookups, 95.81% on the card, 2059 on the CPU
+basalt inkling2: experts: 2112 of the card's decode lookups went to loaned copies
+basalt inkling2: probe placement: prompt loan recall: 2104 spilled, 0 on the peer, 1125 copied to the main card (0 of them also on the peer), 979 only in RAM: 0 from the hottest quarter, hottest rank 1125, mean rank 1614
+basalt inkling2: elastic spill: prompt loan recall; expert copies 1531 -> 1125 (0 loaned after); 1785 MiB free, 5540.00 MiB paid mapped, 0.00 MiB to map; copy set fe816d4336cd48ff

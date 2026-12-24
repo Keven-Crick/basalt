@@ -1,0 +1,59 @@
+{
+ "arm": "candidate",
+ "revision": "4391e69de617b4132e08a314d1f489a580714ad9",
+ "binary_sha256": "26a763af6cf1fe4987dc0c72022598a7275992686cb52521c3b092b6a3ec4ba2",
+ "command": [
+  "out/candidate/bin/basalt-bench",
+  "--engine",
+  "out/candidate/bin/basalt",
+  "--model",
+  "Inkling-2-Mini-Uncensored-NVFP4-MX8-DFlash2.basalt",
+  "--fixtures",
+  "data/bench/inkling2",
+  "-t",
+  "conv,struct,prose",
+  "--seed",
+  "42",
+  "-o",
+  "json",
+  "--logs",
+  "results/ink-bench-f2304-2-candidate",
+  "--",
+  "--max-context",
+  "262144",
+  "--kv",
+  "int8",
+  "--spec",
+  "8",
+  "--vram-reserve-mib",
+  "2304",
+  "--ram-reserve-mib",
+  "2048",
+  "--gpu",
+  "0,1",
+  "--gpu-mode",
+  "peer",
+  "--peer-reserve-mib",
+  "384",
+  "--reproducible"
+ ],
+ "gpus_before": [
+  "0, NVIDIA GeForce RTX 3050, 140.00 W, 28.61 W, 1845 MHz, 7801 MHz, 47, 269 MiB, 595.99.02",
+  "1, NVIDIA GeForce RTX 5070 Ti, 300.00 W, 41.01 W, 2565 MHz, 14551 MHz, 51, 15 MiB, 595.99.02"
+ ],
+ "load": [
+  41.93701171875,
+  36.0927734375,
+  33.4609375
+ ],
+ "utc": "2026-12-24T02:51:31Z",
+ "rc": 0,
+ "gpus_after": [
+  "0, NVIDIA GeForce RTX 3050, 140.00 W, 28.60 W, 1845 MHz, 7801 MHz, 54, 269 MiB, 595.99.02",
+  "1, NVIDIA GeForce RTX 5070 Ti, 300.00 W, 40.81 W, 2565 MHz, 14751 MHz, 51, 15 MiB, 595.99.02"
+ ],
+ "swap_pages": [
+  25162,
+  2497
+ ]
+}

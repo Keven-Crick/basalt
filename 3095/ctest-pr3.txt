@@ -1,0 +1,80 @@
+revision 981927ca6c109de26e2e0ca9a955133c505dd948
+ctest --test-dir build --output-on-failure -L cpu -R '^(qwen4exp_.*|program_header_tests|spec_tests|kernels_header_tests|memory_plan_test|tier_policy_test|auto_plan_test|exact_slots_test|batch_rows_test|batch_window_test|batch_check_test|expert_dispatch_test|model_layering)$'
+Test project build
+      Start   1: qwen4exp_peer_deal_test
+ 1/35 Test   #1: qwen4exp_peer_deal_test ...........   Passed    0.01 sec
+      Start   2: qwen4exp_tier_rank_test
+ 2/35 Test   #2: qwen4exp_tier_rank_test ...........   Passed    0.77 sec
+      Start   4: qwen4exp_verify_table_puts_test
+ 3/35 Test   #4: qwen4exp_verify_table_puts_test ...   Passed    0.00 sec
+      Start   5: qwen4exp_slot_read_test
+ 4/35 Test   #5: qwen4exp_slot_read_test ...........   Passed    0.00 sec
+      Start   6: qwen4exp_reading_claims_test
+ 5/35 Test   #6: qwen4exp_reading_claims_test ......   Passed    0.01 sec
+      Start   7: qwen4exp_image_refusal_test
+ 6/35 Test   #7: qwen4exp_image_refusal_test .......   Passed    0.00 sec
+      Start   8: qwen4exp_tp_prompt_coord_test
+ 7/35 Test   #8: qwen4exp_tp_prompt_coord_test .....   Passed    0.01 sec
+      Start   9: qwen4exp_regrow_refill_test
+ 8/35 Test   #9: qwen4exp_regrow_refill_test .......   Passed    0.00 sec
+      Start  10: qwen4exp_prefill_tap_slot_test
+ 9/35 Test  #10: qwen4exp_prefill_tap_slot_test ....   Passed    0.00 sec
+      Start  11: qwen4exp_kv_line_test
+10/35 Test  #11: qwen4exp_kv_line_test .............   Passed    0.00 sec
+      Start  12: qwen4exp_kv_batch_test
+11/35 Test  #12: qwen4exp_kv_batch_test ............   Passed    0.03 sec
+      Start  13: qwen4exp_window_rows_test
+12/35 Test  #13: qwen4exp_window_rows_test .........   Passed    0.00 sec
+      Start  14: qwen4exp_split_budget_test
+13/35 Test  #14: qwen4exp_split_budget_test ........   Passed    0.00 sec
+      Start  15: qwen4exp_meta_test
+14/35 Test  #15: qwen4exp_meta_test ................   Passed    0.00 sec
+      Start  16: qwen4exp_dense_i8_test
+15/35 Test  #16: qwen4exp_dense_i8_test ............   Passed    0.00 sec
+      Start  17: qwen4exp_dflash2_checks_test
+16/35 Test  #17: qwen4exp_dflash2_checks_test ......   Passed    0.01 sec
+      Start  18: qwen4exp_dflash2_proposal_test
+17/35 Test  #18: qwen4exp_dflash2_proposal_test ....   Passed    0.01 sec
+      Start  19: qwen4exp_draft_list_test
+18/35 Test  #19: qwen4exp_draft_list_test ..........   Passed    0.01 sec
+      Start  20: qwen4exp_late_sizes_test
+19/35 Test  #20: qwen4exp_late_sizes_test ..........   Passed    0.03 sec
+      Start  21: qwen4exp_pin_plan_test
+20/35 Test  #21: qwen4exp_pin_plan_test ............   Passed    0.03 sec
+      Start  25: qwen4exp_phase_sampler_test
+21/35 Test  #25: qwen4exp_phase_sampler_test .......   Passed    0.00 sec
+      Start  27: qwen4exp_cvec_identity_test
+22/35 Test  #27: qwen4exp_cvec_identity_test .......   Passed    0.02 sec
+      Start  31: batch_check_test
+23/35 Test  #31: batch_check_test ..................   Passed    0.01 sec
+      Start  32: batch_window_test
+24/35 Test  #32: batch_window_test .................   Passed    0.00 sec
+      Start  38: model_layering
+25/35 Test  #38: model_layering ....................   Passed    2.27 sec
+      Start  41: batch_rows_test
+26/35 Test  #41: batch_rows_test ...................   Passed    0.00 sec
+      Start  67: expert_dispatch_test
+27/35 Test  #67: expert_dispatch_test ..............   Passed    0.01 sec
+      Start 231: tier_policy_test
+28/35 Test #231: tier_policy_test ..................   Passed    0.01 sec
+      Start 244: exact_slots_test
+29/35 Test #244: exact_slots_test ..................   Passed    0.00 sec
+      Start 262: memory_plan_test
+30/35 Test #262: memory_plan_test ..................   Passed    0.00 sec
+      Start 267: qwen4exp_kv_disk_options_test
+31/35 Test #267: qwen4exp_kv_disk_options_test .....   Passed    0.00 sec
+      Start 284: auto_plan_test
+32/35 Test #284: auto_plan_test ....................   Passed    0.01 sec
+      Start 304: spec_tests
+33/35 Test #304: spec_tests ........................   Passed    0.19 sec
+      Start 307: program_header_tests
+34/35 Test #307: program_header_tests ..............   Passed    0.05 sec
+      Start 308: kernels_header_tests
+35/35 Test #308: kernels_header_tests ..............   Passed    4.10 sec
+
+100% tests passed out of 35
+
+Label Time Summary:
+cpu    =   7.62 sec*proc (35 tests)
+
+Total Test time (real) =   7.67 sec

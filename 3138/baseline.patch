@@ -1,0 +1,66 @@
+diff --git a/src/models/inkling2/memory_plan.cpp b/src/models/inkling2/memory_plan.cpp
+index 955bee531..be94f30ce 100644
+--- a/src/models/inkling2/memory_plan.cpp
++++ b/src/models/inkling2/memory_plan.cpp
+@@ -293,9 +293,8 @@ void plan_memory(const model::MemoryAsk& ask, model::MemoryPlan& p) {
+         }
+         model::PeerSpec s;
+         s.deal = model::PeerDeal::Experts;
+-        const size_t n_ram = spill.ram.size();
+-        for (size_t i = 0; i < n_ram; ++i) {
+-            const ExpertLayer& el = pack.experts[(size_t) spill.ram[peer_ram_index(n_ram, i)].first];
++        for (const auto& [l, e] : spill.ram) {
++            const ExpertLayer& el = pack.experts[(size_t) l];
+             s.unit.push_back(expert_stride(el.gu_type, el.d_type, el.blob_bytes, kPeerSlotAlign));
+         }
+         s.reserve = prompt_bytes(g) + kPeerSpare;
+diff --git a/src/models/inkling2/model_experts.cpp b/src/models/inkling2/model_experts.cpp
+index 5a962b4de..c31d0b6d8 100644
+--- a/src/models/inkling2/model_experts.cpp
++++ b/src/models/inkling2/model_experts.cpp
+@@ -463,10 +463,7 @@ uint64_t InklingModel::peer_stride(int l) const {
+ model::PeerSpec InklingModel::peer_spec() const {
+     model::PeerSpec s;
+     s.deal = model::PeerDeal::Experts;
+-    const size_t n_ram = spill_.ram.size();
+-    for (size_t i = 0; i < n_ram; ++i) {
+-        s.unit.push_back(peer_stride(spill_.ram[peer_ram_index(n_ram, i)].first));
+-    }
++    for (const auto& [l, e] : spill_.ram) s.unit.push_back(peer_stride(l));
+     s.reserve = prompt_bytes(pack_.geo) + kPeerSpare;
+     return s;
+ }
+@@ -476,12 +473,10 @@ bool InklingModel::peer_place(const model::PeerPlacement& p, std::string& err) {
+     const int ne = g.n_expert;
+     std::vector<uint8_t> mine((size_t) g.n_layers * ne, 0);
+     peer_n_.assign((size_t) g.n_layers, 0);
+-    const size_t n_ram = spill_.ram.size();
+-    for (size_t i = 0; i < n_ram; ++i)
++    for (size_t i = 0; i < spill_.ram.size(); ++i)
+         if (p.owner[i] >= 1) {
+-            const auto& [pl, pe] = spill_.ram[peer_ram_index(n_ram, i)];
+-            mine[(size_t) pl * ne + pe] = 1;
+-            ++peer_n_[(size_t) pl];
++            mine[(size_t) spill_.ram[i].first * ne + spill_.ram[i].second] = 1;
++            ++peer_n_[(size_t) spill_.ram[i].first];
+         }
+     // the slots: layer by layer, the layer's experts in expert order, then a zeroed guard (the products read past the last
+     // expert's down rows, as kSlotGuard says)
+@@ -713,10 +708,13 @@ void InklingModel::sync_room() {
+ }
+ 
+ std::vector<size_t> InklingModel::copy_candidates() const {
+-    return filter_copy_candidates(
+-        spill_.ram, (size_t) geo().n_expert,
+-        [&](size_t pair) { return copy_[pair] != nullptr; },
+-        [&](int32_t l, int32_t e) { return peer_held(l, e); });
++    const size_t ne = geo().n_expert;
++    std::vector<size_t> pairs;
++    for (const auto& [l, e] : spill_.ram) {
++        const size_t pair = (size_t) l * ne + e;
++        if (!copy_[pair]) pairs.push_back(pair);
++    }
++    return pairs;
+ }
+ 
+ void InklingModel::learn(const std::vector<uint32_t>& lookups, int64_t rows) { heat_.learn(lookups, rows); }

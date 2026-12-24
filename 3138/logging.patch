@@ -1,0 +1,114 @@
+diff --git a/src/models/inkling2/model_loans.cpp b/src/models/inkling2/model_loans.cpp
+index 0fe02bb2f..a23ce8cd5 100644
+--- a/src/models/inkling2/model_loans.cpp
++++ b/src/models/inkling2/model_loans.cpp
+@@ -128,6 +128,20 @@ void InklingModel::note_shortage(const std::string& where) {
+ void InklingModel::log_copy_change(const char* event, int64_t before, uint64_t to_map, bool always, bool warning) const {
+     const int64_t after = card_copies();
+     if (before == after && !always && !wedged()) return;
++    {   // measurement probe: where the spilled experts are, by profile rank (0 the hottest)
++        const size_t ne = geo().n_expert, n = spill_.ram.size();
++        size_t ram = 0, hot = 0, dup = 0, peer = 0, copies = 0, first = n;
++        double rank_sum = 0;
++        for (size_t i = 0; i < n; ++i) {
++            const auto [l, e] = spill_.ram[i];
++            const bool c = copy_[(size_t) l * ne + (size_t) e] != nullptr, p = peer_held(l, e);
++            copies += c; peer += p; dup += c && p;
++            if (!c && !p) { ++ram; rank_sum += (double) i; if (i < n / 4) ++hot; if (first == n) first = i; }
++        }
++        basalt::log::info("basalt inkling2", "probe placement: %s: %zu spilled, %zu on the peer, %zu copied to the main card (%zu of them also on the peer), "
++                          "%zu only in RAM: %zu from the hottest quarter, hottest rank %zu, mean rank %.0f",
++                          event, n, peer, copies, dup, ram, hot, first, ram ? rank_sum / (double) ram : 0.0);
++    }
+     size_t free_b = 0, total_b = 0;
+     const std::string free_mib = basalt::core::gpu_mem_info(&free_b, &total_b) == cudaSuccess
+         ? std::to_string(free_b / kMiB) : "unknown";
+diff --git a/src/models/inkling2/prompt_layer.cpp b/src/models/inkling2/prompt_layer.cpp
+index e5ccd6416..f653bf575 100644
+--- a/src/models/inkling2/prompt_layer.cpp
++++ b/src/models/inkling2/prompt_layer.cpp
+@@ -1,5 +1,8 @@
+ // src/models/inkling2/prompt_layer.cpp - the prompt path's layer visit: attention, the experts of each quantization and the peer exchange.
+ #include "models/inkling2/prompt_internal.hpp"
++#include <cstdlib>
++#include <cstdio>
++#include <vector>
+ 
+ namespace basalt::models::inkling2 {
+ 
+@@ -125,6 +128,18 @@ bool Prompt::layer(const Step& s, int rows, int64_t pos0) {
+     return true;
+ }
+ 
++namespace {   // measurement probe
++const char* g_probe_path[2] = {"-", "-"};
++int g_probe_lines = 0;
++int g_dump_visit = 0;
++void bench_dump(const char* dir, const char* what, const void* p, size_t n) {
++    char f[512];
++    std::snprintf(f, sizeof f, "%s/%03d.%s", dir, g_dump_visit, what);
++    if (FILE* o = std::fopen(f, "wb")) { std::fwrite(p, 1, n, o); std::fclose(o); }
++}
++const char* probe_type(int t) { return t == kTypeNvfp4 ? "NVFP4" : t == kTypeMxfp8 ? "MXFP8" : "other"; }
++}  // namespace
++
+ // The routed experts of the chunk's normed MLP inputs (nrm) into moe: the router's scores as one product, the pairs
+ // sorted by expert, the gate/up and down products per expert in two MMQ launches over the experts in place.
+ bool Prompt::experts(const LayerWeights& w, int l, int rows) {
+@@ -151,7 +166,7 @@ bool Prompt::experts(const LayerWeights& w, int l, int rows) {
+     }
+     const bool peer_needs_arena = !peer_sm120_ && (w.gu_type == kTypeMxfp8 || w.d_type == kTypeMxfp8);
+     if (take > 0) {   // the whole-model rule -- the lane exists when some layer keeps a non-zero take -- asked of this layer's own take
+-        if (run_from_arena_ || peer_needs_arena || !open_peer_lane()) {
++        if (run_from_arena_ || peer_needs_arena || std::getenv("BENCH_PEER_PROMPT_ON_MAIN") != nullptr || !open_peer_lane()) {
+             // the lane could not open (or the peer lacks MXFP8 prefill kernels): arena-filled layers run on the main card
+             if (!arena) {   // fail the read cleanly, never compute garbage -- the request fails, the load never fails
+                 fail_why_ = peer_needs_arena
+@@ -195,7 +210,32 @@ bool Prompt::experts(const LayerWeights& w, int l, int rows) {
+         }
+     }
+     if (!local_experts(w, g_.n_expert, rows)) return false;
++    if (g_probe_lines < 4 * g_.n_layers) {
++        ++g_probe_lines;
++        basalt::log::info("basalt inkling2", "probe prefill: layer %d %s rows %d peer holds %d takes %d arena %d | main cc %d %s | peer cc %d %s rows %d",
++                          l, probe_type(w.gu_type), rows, n_held, take, arena ? 1 : 0, lane_[0].cc_major, g_probe_path[0],
++                          on_peer > 0 ? lane_[1].cc_major : 0, on_peer > 0 ? g_probe_path[1] : "none", on_peer);
++    }
++    if (const char* dir = std::getenv("BENCH_DUMP"); dir && on_peer > 0) {   // the second card's own rows, before they are added
++        cudaSetDevice(lane_[1].device); cudaStreamSynchronize(lane_[1].stream); cudaSetDevice(lane_[0].device);
++        bench_dump(dir, "peerout", px_out_, (size_t) on_peer * g_.n_embd * 4);
++        std::vector<int32_t> ix((size_t) on_peer); cudaMemcpy(ix.data(), row_ix_, ix.size() * 4, cudaMemcpyDeviceToHost);
++        bench_dump(dir, "rowix", ix.data(), ix.size() * 4);
++        bench_dump(dir, "pids", px_ids_, (size_t) on_peer * k * 4);
++        bench_dump(dir, "prw", px_rw_, (size_t) on_peer * k * 4);
++        std::vector<int32_t> pm((size_t) g_.n_expert);
++        if (!peer_table.table.empty()) pm = peer_table.table;
++        else { cudaSetDevice(lane_[1].device); cudaMemcpy(pm.data(), m_.peer_map(l), pm.size() * 4, cudaMemcpyDeviceToHost); cudaSetDevice(lane_[0].device); }
++        bench_dump(dir, "pmap", pm.data(), pm.size() * 4);
++    }
+     if (on_peer > 0) peer_join(on_peer);
++    if (const char* dir = std::getenv("BENCH_DUMP")) {
++        cudaStreamSynchronize(strm());
++        std::vector<float> h((size_t) rows * E);
++        cudaMemcpy(h.data(), b().moe, h.size() * 4, cudaMemcpyDeviceToHost); bench_dump(dir, "moe", h.data(), h.size() * 4);
++        cudaMemcpy(h.data(), b().nrm, h.size() * 4, cudaMemcpyDeviceToHost); bench_dump(dir, "nrm", h.data(), h.size() * 4);
++        ++g_dump_visit;
++    }
+     return true;
+ }
+ 
+@@ -251,10 +291,13 @@ void Prompt::peer_join(int n) {
+ bool Prompt::local_experts(const LayerWeights& w, int n, int rows) {
+     const int E = g_.n_embd, F = g_.n_ff_exp, k = g_.n_used, pairs = rows * k;
+     bk::moe_sort(b().ids, rows, k, n, b().sort_scr, b().bounds, b().tok, b().dst, b().exp, strm());
+-    if (lane().cc_major >= 12 && w.gu_type == kTypeNvfp4 && w.d_type == kTypeNvfp4 && fp4_shape()) {
++    g_probe_path[cur_] = "mmq";
++    if (lane().cc_major >= 12 && std::getenv("BENCH_MAIN_MMQ") == nullptr && w.gu_type == kTypeNvfp4 && w.d_type == kTypeNvfp4 && fp4_shape()) {
++        g_probe_path[cur_] = "experts_fp4";
+         return experts_fp4(w, n, rows);
+     }
+     if (lane().cc_major >= 12 && w.gu_type == kTypeMxfp8 && w.d_type == kTypeMxfp8 && mxfp8_shape()) {
++        g_probe_path[cur_] = "experts_mxfp8";
+         return experts_mxfp8(w, n, rows);
+     }
+     mmq::quantize(b().nrm, b().tok, b().xq, w.gu_type, E, E, pairs, strm());

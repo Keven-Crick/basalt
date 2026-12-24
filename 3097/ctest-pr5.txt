@@ -1,0 +1,24 @@
+revision 3a8a95e118825b74bdb3c67f79b1841c78afa78c
+ctest --test-dir build --output-on-failure -L cpu -R '^(memory_plan_test|auto_plan_test|file_expert_source_test|qwen4exp_peer_deal_test|qwen4exp_late_sizes_test|exact_slots_test|tier_policy_test)$'
+Test project build
+    Start   1: qwen4exp_peer_deal_test
+1/7 Test   #1: qwen4exp_peer_deal_test ..........   Passed    0.01 sec
+    Start  20: qwen4exp_late_sizes_test
+2/7 Test  #20: qwen4exp_late_sizes_test .........   Passed    0.05 sec
+    Start  45: file_expert_source_test
+3/7 Test  #45: file_expert_source_test ..........   Passed    0.05 sec
+    Start 231: tier_policy_test
+4/7 Test #231: tier_policy_test .................   Passed    0.01 sec
+    Start 244: exact_slots_test
+5/7 Test #244: exact_slots_test .................   Passed    0.00 sec
+    Start 262: memory_plan_test
+6/7 Test #262: memory_plan_test .................   Passed    0.00 sec
+    Start 284: auto_plan_test
+7/7 Test #284: auto_plan_test ...................   Passed    0.01 sec
+
+100% tests passed out of 7
+
+Label Time Summary:
+cpu    =   0.13 sec*proc (7 tests)
+
+Total Test time (real) =   0.17 sec

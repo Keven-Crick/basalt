@@ -1,0 +1,341 @@
+basalt: system: Linux, CUDA driver 13.2 / runtime 13.0
+basalt: gpus: peer; RTX 5070 Ti (nvidia-smi 1) main, share 0.79; RTX 3050 (nvidia-smi 0) peer, share 0.21 (bandwidth)
+basalt load: planning
+basalt inkling2: VRAM reserve: 1536 MiB (--vram-reserve-mib)
+basalt inkling2: drafter head: 32768 of 200058 tokens (out/baseline-before-fix/data/draft-vocab/inkling2-dflash2.txt)
+basalt inkling2: drafter: DFlash 2, 5 non-causal sliding-window layers (window 2048) reading target visits 5, 23, 41, 0.49 GiB on the GPU (NVFP4 block/head/KV planes, Q8 convs & fc, rank-256 selector)
+basalt inkling2: card plan: 13.38 GiB free; experts 14.62 GiB, the slots' own 0.01 GiB (12.5 MiB each), shared and spare 3.46 GiB, the least pool 4.67 GiB
+basalt inkling2: experts: 2104 of 3072 in RAM (10.42 GiB, the least routed by the profile), 5.12 GiB on the card with 940 MiB of prompt staging, so --max-context 262144 fits
+basalt inkling2: gpu-mode peer: 1104 of the 2104 experts in RAM are on CUDA1 (5.31 GiB), 1000 stay on the CPU
+basalt inkling2: KV pool: 4876 MiB, 262144 positions across the 1 slot (262144 a slot when all are full; one slot can reach 262144)
+basalt inkling2: weights on the GPU: dense 1.14 GiB, experts 4.18 GiB; the embedding in host memory (0.86 GiB)
+basalt inkling2: experts in RAM run on the CPU: 5 pool workers, beside the second card's
+basalt inkling2: projection fill: 0 blocks
+basalt load: total 18481705632
+basalt load: weights 0 18481705632
+basalt load: share cuda0 0 6169456800
+basalt load: share cuda1 0 5702497360
+basalt load: share ram 0 6609751472
+basalt load: stages cuda0, cuda1, ram
+basalt load: into cuda0
+basalt load: weights 16777216 18481705632
+basalt load: share cuda0 0 6169456800
+basalt load: weights 210108416 18481705632
+basalt load: share cuda0 42336256 6169456800
+basalt load: weights 405667840 18481705632
+basalt load: share cuda0 86900736 6169456800
+basalt load: weights 601227264 18481705632
+basalt load: share cuda0 131465216 6169456800
+basalt load: weights 799014912 18481705632
+basalt load: share cuda0 178257920 6169456800
+basalt load: weights 990117888 18481705632
+basalt load: share cuda0 218365952 6169456800
+basalt load: weights 1185677312 18481705632
+basalt load: share cuda0 262930432 6169456800
+basalt load: weights 1377667072 18481705632
+basalt load: share cuda0 303038464 6169456800
+basalt load: weights 1563886896 18481705632
+basalt load: share cuda0 352059392 6169456800
+basalt load: weights 1749505808 18481705632
+basalt load: share cuda0 403308544 6169456800
+basalt load: weights 1935147264 18481705632
+basalt load: share cuda0 450101248 6169456800
+basalt load: weights 2122614528 18481705632
+basalt load: share cuda0 494240768 6169456800
+basalt load: weights 2314304208 18481705632
+basalt load: share cuda0 600829600 6169456800
+basalt load: weights 2499245696 18481705632
+basalt load: share cuda0 700670240 6169456800
+basalt load: weights 2684649568 18481705632
+basalt load: share cuda0 787536288 6169456800
+basalt load: weights 2869913792 18481705632
+basalt load: share cuda0 874262688 6169456800
+basalt load: weights 3057013440 18481705632
+basalt load: share cuda0 953866528 6169456800
+basalt load: weights 3243184400 18481705632
+basalt load: share cuda0 1045978656 6169456800
+basalt load: weights 3434648864 18481705632
+basalt load: share cuda0 1125468320 6169456800
+basalt load: weights 3623662832 18481705632
+basalt load: share cuda0 1220423456 6169456800
+basalt load: weights 3810862448 18481705632
+basalt load: share cuda0 1335959200 6169456800
+basalt load: weights 3997340272 18481705632
+basalt load: share cuda0 1450773152 6169456800
+basalt load: weights 4189016944 18481705632
+basalt load: share cuda0 1570785952 6169456800
+basalt load: weights 4374388848 18481705632
+basalt load: share cuda0 1697930960 6169456800
+basalt load: weights 4562506512 18481705632
+basalt load: share cuda0 1814384752 6169456800
+basalt load: weights 4750624176 18481705632
+basalt load: share cuda0 1935317536 6169456800
+basalt load: weights 4938741840 18481705632
+basalt load: share cuda0 2056250320 6169456800
+basalt load: weights 5126859504 18481705632
+basalt load: share cuda0 2177183104 6169456800
+basalt load: weights 5314977168 18481705632
+basalt load: share cuda0 2298115888 6169456800
+basalt load: weights 5503094832 18481705632
+basalt load: share cuda0 2419048672 6169456800
+basalt load: weights 5691212496 18481705632
+basalt load: share cuda0 2539981456 6169456800
+basalt load: weights 5879330160 18481705632
+basalt load: share cuda0 2660914240 6169456800
+basalt load: weights 6067447824 18481705632
+basalt load: share cuda0 2777368032 6169456800
+basalt load: weights 6255565488 18481705632
+basalt load: share cuda0 2898300816 6169456800
+basalt load: weights 6443683152 18481705632
+basalt load: share cuda0 3014754608 6169456800
+basalt load: weights 6631800816 18481705632
+basalt load: share cuda0 3144645376 6169456800
+basalt load: weights 6819918480 18481705632
+basalt load: share cuda0 3265578160 6169456800
+basalt load: weights 7008036144 18481705632
+basalt load: share cuda0 3386510944 6169456800
+basalt load: weights 7196153808 18481705632
+basalt load: share cuda0 3516401712 6169456800
+basalt load: weights 7384271472 18481705632
+basalt load: share cuda0 3646292480 6169456800
+basalt load: weights 7572389136 18481705632
+basalt load: share cuda0 3762746272 6169456800
+basalt load: weights 7760506800 18481705632
+basalt load: share cuda0 3883679056 6169456800
+basalt load: weights 7948624464 18481705632
+basalt load: share cuda0 4009090832 6169456800
+basalt load: weights 8136742128 18481705632
+basalt load: share cuda0 4134502608 6169456800
+basalt load: weights 8324859792 18481705632
+basalt load: share cuda0 4250956400 6169456800
+basalt load: weights 8512977456 18481705632
+basalt load: share cuda0 4367410192 6169456800
+basalt load: weights 8701095120 18481705632
+basalt load: share cuda0 4488342976 6169456800
+basalt load: weights 8889212784 18481705632
+basalt load: share cuda0 4609275760 6169456800
+basalt load: weights 9077330448 18481705632
+basalt load: share cuda0 4725729552 6169456800
+basalt load: weights 9263208528 18481705632
+basalt load: share cuda0 4837704352 6169456800
+basalt load: weights 9448339904 18481705632
+basalt load: share cuda0 4940721168 6169456800
+basalt load: weights 9646908256 18481705632
+basalt load: share cuda0 5057174960 6169456800
+basalt load: weights 9848462544 18481705632
+basalt load: share cuda0 5160191776 6169456800
+basalt load: weights 10034340448 18481705632
+basalt load: share cuda0 5272166576 6169456800
+basalt load: weights 10219471824 18481705632
+basalt load: share cuda0 5375183392 6169456800
+basalt load: weights 10407981360 18481705632
+basalt load: share cuda0 5473721216 6169456800
+basalt load: weights 10593467040 18481705632
+basalt load: share cuda0 5576738032 6169456800
+basalt load: weights 10779307024 18481705632
+basalt load: share cuda0 5679754848 6169456800
+basalt load: weights 10964868544 18481705632
+basalt load: share cuda0 5800687632 6169456800
+basalt load: weights 11153339984 18481705632
+basalt load: share cuda0 5906690208 6169456800
+basalt load: weights 11342203472 18481705632
+basalt load: share cuda0 6013439136 6169456800
+basalt load: weights 11531066960 18481705632
+basalt load: share cuda0 6128399520 6169456800
+basalt load: share cuda0 6169456800 6169456800
+basalt load: into cuda1
+basalt load: weights 11716944688 18481705632
+basalt load: share cuda1 62705888 5702497360
+basalt load: weights 11902430368 18481705632
+basalt load: share cuda1 165722704 5702497360
+basalt load: weights 12087561744 18481705632
+basalt load: share cuda1 268739520 5702497360
+basalt load: weights 12272693120 18481705632
+basalt load: share cuda1 371756336 5702497360
+basalt load: weights 12469414112 18481705632
+basalt load: share cuda1 470294160 5702497360
+basalt load: weights 12667235936 18481705632
+basalt load: share cuda1 577789968 5702497360
+basalt load: weights 12856492000 18481705632
+basalt load: share cuda1 685285776 5702497360
+basalt load: weights 13045710144 18481705632
+basalt load: share cuda1 783823600 5702497360
+basalt load: weights 13239799504 18481705632
+basalt load: share cuda1 895798400 5702497360
+basalt load: weights 13424930880 18481705632
+basalt load: share cuda1 998815216 5702497360
+basalt load: weights 13613794720 18481705632
+basalt load: share cuda1 1097353040 5702497360
+basalt load: weights 13802658560 18481705632
+basalt load: share cuda1 1195890864 5702497360
+basalt load: weights 13989637296 18481705632
+basalt load: share cuda1 1316823648 5702497360
+basalt load: weights 14183372352 18481705632
+basalt load: share cuda1 1428798448 5702497360
+basalt load: weights 14369996960 18481705632
+basalt load: share cuda1 1599000144 5702497360
+basalt load: weights 14558114624 18481705632
+basalt load: share cuda1 1787117808 5702497360
+basalt load: weights 14746232288 18481705632
+basalt load: share cuda1 1975235472 5702497360
+basalt load: weights 14934349952 18481705632
+basalt load: share cuda1 2163353136 5702497360
+basalt load: weights 15122467616 18481705632
+basalt load: share cuda1 2351470800 5702497360
+basalt load: weights 15310585280 18481705632
+basalt load: share cuda1 2539588464 5702497360
+basalt load: weights 15498702944 18481705632
+basalt load: share cuda1 2727706128 5702497360
+basalt load: weights 15686820608 18481705632
+basalt load: share cuda1 2915823792 5702497360
+basalt load: weights 15874938272 18481705632
+basalt load: share cuda1 3103941456 5702497360
+basalt load: weights 16063055936 18481705632
+basalt load: share cuda1 3292059120 5702497360
+basalt load: weights 16251173600 18481705632
+basalt load: share cuda1 3480176784 5702497360
+basalt load: weights 16439291264 18481705632
+basalt load: share cuda1 3668294448 5702497360
+basalt load: weights 16627408928 18481705632
+basalt load: share cuda1 3856412112 5702497360
+basalt load: weights 16814780064 18481705632
+basalt load: share cuda1 4043783248 5702497360
+basalt load: weights 17003643552 18481705632
+basalt load: share cuda1 4232646736 5702497360
+basalt load: weights 17192507040 18481705632
+basalt load: share cuda1 4421510224 5702497360
+basalt load: weights 17381370528 18481705632
+basalt load: share cuda1 4610373712 5702497360
+basalt load: weights 17570234016 18481705632
+basalt load: share cuda1 4799237200 5702497360
+basalt load: weights 17759097504 18481705632
+basalt load: share cuda1 4988100688 5702497360
+basalt load: weights 17947960992 18481705632
+basalt load: share cuda1 5176964176 5702497360
+basalt load: weights 18136824480 18481705632
+basalt load: share cuda1 5365827664 5702497360
+basalt load: weights 18325687968 18481705632
+basalt load: share cuda1 5554691152 5702497360
+basalt load: share cuda1 5702497360 5702497360
+basalt load: into ram
+basalt loader: the cards' share is read (11.46 GiB in 7.4 s); RAM next
+basalt load: share ram 6609751472 6609751472
+basalt inkling2: gpu-mode peer arena: 1104 of the second card's 1104 experts filled into 5.31 GiB of arena; prompts run part of each arena-filled layer's rows on the main card
+basalt inkling2: attention slices 52 (SMs 70, resident 2/3)
+basalt inkling2: INT8 MMA CUDA0 singleton/all plan=direct stages=0 shared=29888B resident=3 CTAs/SM slots=210
+basalt inkling2: INT8 MMA CUDA0 narrow/L2 plan=ping-pong-ring stages=2 shared=46784B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 narrow/streaming plan=ping-pong-ring stages=2 shared=46784B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 one-slab/L2 plan=ping-pong-ring stages=2 shared=46784B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 one-slab/streaming plan=ping-pong-ring stages=2 shared=46784B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 two-slab/L2 plan=ring stages=2 shared=41728B resident=2 CTAs/SM slots=140
+basalt inkling2: INT8 MMA CUDA0 two-slab/streaming plan=ring stages=2 shared=41728B resident=2 CTAs/SM slots=140
+basalt inkling2: drafter: DFlash 2 block products in NVFP4 planes, 158.9 MiB freed
+basalt inkling2: elastic spill: 1125 of 2104 RAM experts copied back to the card (5.41 GiB), 7335 -> 1795 MiB free; they go back to RAM, the least routed first, as a conversation's caches grow
+basalt inkling2: probe placement: startup: 2104 spilled, 1104 on the peer, 1125 copied to the main card (1104 of them also on the peer), 979 only in RAM: 0 from the hottest quarter, hottest rank 1125, mean rank 1614
+basalt inkling2: elastic spill: startup; expert copies 0 -> 1125 (0 loaned after); 1795 MiB free, 5540.00 MiB paid mapped, 0.00 MiB to map; copy set fe816d4336cd48ff
+basalt load: weights 18481705632 18481705632
+basalt: gpus: RTX 5070 Ti dense, KV, 968 of 3072 experts (5.1 GiB); RTX 3050 1104 experts (5.3 GiB)
+basalt serve: checkpoint pool: 9 checkpoints of 155.8 MiB and one for a save, 1558 MiB page-locked
+basalt inkling2: probe placement: serving start: 2104 spilled, 1104 on the peer, 1092 copied to the main card (1092 of them also on the peer), 1000 only in RAM: 0 from the hottest quarter, hottest rank 1104, mean rank 1604
+basalt inkling2: elastic spill: serving start; expert copies 1125 -> 1092 (0 loaned after); 1793 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 0d3a56293f1c7efb
+basalt serve: 1793 MiB of VRAM free with everything loaded
+basalt batch: slot 0 takes 0 tokens (copied in 0.1 ms)
+basalt inkling2: probe placement: rebalance at 256 (64 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (1031 of them also on the peer), 939 only in RAM: 0 from the hottest quarter, hottest rank 1104, mean rank 1616
+basalt inkling2: elastic spill: rebalance at 256 (64 swaps); expert copies 1092 -> 1092 (0 loaned after); 1591 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 28c750da5518aed5
+basalt inkling2: probe placement: rebalance at 512 (64 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (969 of them also on the peer), 877 only in RAM: 0 from the hottest quarter, hottest rank 1104, mean rank 1621
+basalt inkling2: elastic spill: rebalance at 512 (64 swaps); expert copies 1092 -> 1092 (0 loaned after); 1571 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set e7400009ffedf96f
+basalt inkling2: probe placement: rebalance at 768 (64 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (908 of them also on the peer), 816 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1631
+basalt inkling2: elastic spill: rebalance at 768 (64 swaps); expert copies 1092 -> 1092 (0 loaned after); 1571 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 3765c01085f35e4d
+basalt inkling2: probe placement: rebalance at 1024 (53 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (860 of them also on the peer), 768 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1638
+basalt inkling2: elastic spill: rebalance at 1024 (53 swaps); expert copies 1092 -> 1092 (0 loaned after); 1551 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set deaa3c25dbb57ab3
+basalt serve: prompt 38 tokens = 0 reused + 38 read in 0 ms (97447.1 tok/s), net read in 0 ms (288464.5 tok/s), 1200 generated in 17928 ms (66.9 tok/s), drafts accepted 678 of 1153, 1 checkpoints
+basalt serve: decode expert cache hit rate: 95.5% (613974 hits / 643200 lookups)
+basalt serve: conversation cache: the outgoing conversation of 1237 tokens went to RAM (189 MiB) in 29 ms
+basalt batch: slot 0 takes 0 tokens (copied in 0.1 ms)
+basalt inkling2: probe placement: rebalance at 0 (37 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (827 of them also on the peer), 735 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1643
+basalt inkling2: elastic spill: rebalance at 0 (37 swaps); expert copies 1092 -> 1092 (0 loaned after); 1515 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set a02889addb1c93b9
+basalt inkling2: probe placement: rebalance at 256 (64 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (795 of them also on the peer), 703 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1651
+basalt inkling2: elastic spill: rebalance at 256 (64 swaps); expert copies 1092 -> 1092 (0 loaned after); 1515 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 96f23e8f2755cc2d
+basalt inkling2: probe placement: rebalance at 512 (48 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (773 of them also on the peer), 681 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1664
+basalt inkling2: elastic spill: rebalance at 512 (48 swaps); expert copies 1092 -> 1092 (0 loaned after); 1515 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set f6eff997b29a701b
+basalt inkling2: probe placement: rebalance at 768 (64 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (737 of them also on the peer), 645 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1660
+basalt inkling2: elastic spill: rebalance at 768 (64 swaps); expert copies 1092 -> 1092 (0 loaned after); 1515 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set d6af8b4aa7096769
+basalt inkling2: probe placement: rebalance at 1024 (36 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (717 of them also on the peer), 625 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1655
+basalt inkling2: elastic spill: rebalance at 1024 (36 swaps); expert copies 1092 -> 1092 (0 loaned after); 1515 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set a1ccdf8418f81cd7
+basalt inkling2: probe placement: rebalance at 1280 (24 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (700 of them also on the peer), 608 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1649
+basalt inkling2: elastic spill: rebalance at 1280 (24 swaps); expert copies 1092 -> 1092 (0 loaned after); 1515 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set d29b88761367a2eb
+basalt inkling2: probe placement: rebalance at 1536 (11 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (695 of them also on the peer), 603 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1650
+basalt inkling2: elastic spill: rebalance at 1536 (11 swaps); expert copies 1092 -> 1092 (0 loaned after); 1509 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set e8046e61e1db0bff
+basalt inkling2: probe placement: rebalance at 1792 (32 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (692 of them also on the peer), 600 only in RAM: 0 from the hottest quarter, hottest rank 1106, mean rank 1654
+basalt inkling2: elastic spill: rebalance at 1792 (32 swaps); expert copies 1092 -> 1092 (0 loaned after); 1509 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 1446c0a025fa6fb3
+basalt inkling2: probe placement: rebalance at 2048 (27 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (680 of them also on the peer), 588 only in RAM: 0 from the hottest quarter, hottest rank 1104, mean rank 1649
+basalt inkling2: elastic spill: rebalance at 2048 (27 swaps); expert copies 1092 -> 1092 (0 loaned after); 1457 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set e3411be06269ddc5
+basalt inkling2: probe placement: rebalance at 2304 (15 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (674 of them also on the peer), 582 only in RAM: 0 from the hottest quarter, hottest rank 1104, mean rank 1646
+basalt inkling2: elastic spill: rebalance at 2304 (15 swaps); expert copies 1092 -> 1092 (0 loaned after); 1457 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 6f4655d3cd830531
+basalt inkling2: probe placement: rebalance at 2560 (64 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (651 of them also on the peer), 559 only in RAM: 0 from the hottest quarter, hottest rank 1104, mean rank 1648
+basalt inkling2: elastic spill: rebalance at 2560 (64 swaps); expert copies 1092 -> 1092 (0 loaned after); 1457 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set a415dc64bdebcd7d
+basalt inkling2: probe placement: rebalance at 2816 (64 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (624 of them also on the peer), 532 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1644
+basalt inkling2: elastic spill: rebalance at 2816 (64 swaps); expert copies 1092 -> 1092 (0 loaned after); 1457 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 6229a43529dff171
+basalt inkling2: probe placement: rebalance at 3072 (39 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (614 of them also on the peer), 522 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1650
+basalt inkling2: elastic spill: rebalance at 3072 (39 swaps); expert copies 1092 -> 1092 (0 loaned after); 1457 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set a4a477330794cdd5
+basalt inkling2: probe placement: rebalance at 3328 (32 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (600 of them also on the peer), 508 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1650
+basalt inkling2: elastic spill: rebalance at 3328 (32 swaps); expert copies 1092 -> 1092 (0 loaned after); 1457 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 9c554743dc25ca9d
+basalt inkling2: probe placement: rebalance at 3584 (20 swaps): 2104 spilled, 1104 on the peer, 1092 copied to the main card (593 of them also on the peer), 501 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1648
+basalt inkling2: elastic spill: rebalance at 3584 (20 swaps); expert copies 1092 -> 1092 (0 loaned after); 1457 MiB free, 5382.00 MiB paid mapped, 0.00 MiB to map; copy set 83dab44baeaf71f1
+basalt inkling2: probe placement: cache grow to 5460 positions at 3640: 2104 spilled, 1104 on the peer, 1088 copied to the main card (591 of them also on the peer), 503 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1646
+basalt inkling2: elastic spill: cache grow to 5460 positions at 3640; expert copies 1092 -> 1088 (0 loaned after); 1443 MiB free, 5364.00 MiB paid mapped, 32.00 MiB to map; copy set 37cdedea544ad4a1
+basalt inkling2: probe placement: rebalance at 3840 (11 swaps): 2104 spilled, 1104 on the peer, 1088 copied to the main card (587 of them also on the peer), 499 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1647
+basalt inkling2: elastic spill: rebalance at 3840 (11 swaps); expert copies 1088 -> 1088 (0 loaned after); 1443 MiB free, 5364.00 MiB paid mapped, 0.00 MiB to map; copy set 25ceb1e32d8818c3
+basalt inkling2: probe placement: rebalance at 4096 (15 swaps): 2104 spilled, 1104 on the peer, 1088 copied to the main card (582 of them also on the peer), 494 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1646
+basalt inkling2: elastic spill: rebalance at 4096 (15 swaps); expert copies 1088 -> 1088 (0 loaned after); 1443 MiB free, 5364.00 MiB paid mapped, 0.00 MiB to map; copy set 1374ba14110b840f
+basalt inkling2: probe placement: rebalance at 4352 (11 swaps): 2104 spilled, 1104 on the peer, 1088 copied to the main card (578 of them also on the peer), 490 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1645
+basalt inkling2: elastic spill: rebalance at 4352 (11 swaps); expert copies 1088 -> 1088 (0 loaned after); 1443 MiB free, 5364.00 MiB paid mapped, 0.00 MiB to map; copy set e52fbf945fb6217b
+basalt inkling2: probe placement: rebalance at 4608 (11 swaps): 2104 spilled, 1104 on the peer, 1088 copied to the main card (574 of them also on the peer), 486 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1642
+basalt inkling2: elastic spill: rebalance at 4608 (11 swaps); expert copies 1088 -> 1088 (0 loaned after); 1443 MiB free, 5364.00 MiB paid mapped, 0.00 MiB to map; copy set b72bae3fc8b18c89
+basalt inkling2: probe placement: rebalance at 4864 (7 swaps): 2104 spilled, 1104 on the peer, 1088 copied to the main card (571 of them also on the peer), 483 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1642
+basalt inkling2: elastic spill: rebalance at 4864 (7 swaps); expert copies 1088 -> 1088 (0 loaned after); 1443 MiB free, 5364.00 MiB paid mapped, 0.00 MiB to map; copy set 15ac945d6dd3319b
+basalt inkling2: probe placement: rebalance at 5120 (6 swaps): 2104 spilled, 1104 on the peer, 1088 copied to the main card (571 of them also on the peer), 483 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1641
+basalt inkling2: elastic spill: rebalance at 5120 (6 swaps); expert copies 1088 -> 1088 (0 loaned after); 1443 MiB free, 5364.00 MiB paid mapped, 0.00 MiB to map; copy set 10bb986741c63557
+basalt inkling2: probe placement: rebalance at 5376 (4 swaps): 2104 spilled, 1104 on the peer, 1088 copied to the main card (570 of them also on the peer), 482 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1641
+basalt inkling2: elastic spill: rebalance at 5376 (4 swaps); expert copies 1088 -> 1088 (0 loaned after); 1443 MiB free, 5364.00 MiB paid mapped, 0.00 MiB to map; copy set c9849f5b9a75cddb
+basalt inkling2: probe placement: cache grow to 7280 positions at 5461: 2104 spilled, 1104 on the peer, 1081 copied to the main card (563 of them also on the peer), 482 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1641
+basalt inkling2: elastic spill: cache grow to 7280 positions at 5461; expert copies 1088 -> 1081 (0 loaned after); 1441 MiB free, 5334.00 MiB paid mapped, 32.00 MiB to map; copy set 7e6f223ec54a7861
+basalt inkling2: probe placement: rebalance at 5632 (1 swaps): 2104 spilled, 1104 on the peer, 1081 copied to the main card (564 of them also on the peer), 483 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1641
+basalt inkling2: elastic spill: rebalance at 5632 (1 swaps); expert copies 1081 -> 1081 (0 loaned after); 1441 MiB free, 5334.00 MiB paid mapped, 0.00 MiB to map; copy set 6c819732e0cd6087
+basalt inkling2: probe placement: rebalance at 5888 (4 swaps): 2104 spilled, 1104 on the peer, 1081 copied to the main card (563 of them also on the peer), 482 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1639
+basalt inkling2: elastic spill: rebalance at 5888 (4 swaps); expert copies 1081 -> 1081 (0 loaned after); 1441 MiB free, 5334.00 MiB paid mapped, 0.00 MiB to map; copy set 00a961672b7ab4f7
+basalt inkling2: probe placement: rebalance at 6144 (1 swaps): 2104 spilled, 1104 on the peer, 1081 copied to the main card (563 of them also on the peer), 482 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1639
+basalt inkling2: elastic spill: rebalance at 6144 (1 swaps); expert copies 1081 -> 1081 (0 loaned after); 1441 MiB free, 5334.00 MiB paid mapped, 0.00 MiB to map; copy set b3d216f12555c48f
+basalt inkling2: probe placement: rebalance at 6400 (2 swaps): 2104 spilled, 1104 on the peer, 1081 copied to the main card (562 of them also on the peer), 481 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1638
+basalt inkling2: elastic spill: rebalance at 6400 (2 swaps); expert copies 1081 -> 1081 (0 loaned after); 1441 MiB free, 5334.00 MiB paid mapped, 0.00 MiB to map; copy set 63e267977bba25cd
+basalt inkling2: probe placement: rebalance at 6656 (2 swaps): 2104 spilled, 1104 on the peer, 1081 copied to the main card (563 of them also on the peer), 482 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1639
+basalt inkling2: elastic spill: rebalance at 6656 (2 swaps); expert copies 1081 -> 1081 (0 loaned after); 1441 MiB free, 5334.00 MiB paid mapped, 0.00 MiB to map; copy set 0c2631fc31f20e63
+basalt inkling2: probe placement: rebalance at 6912 (1 swaps): 2104 spilled, 1104 on the peer, 1081 copied to the main card (562 of them also on the peer), 481 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1639
+basalt inkling2: elastic spill: rebalance at 6912 (1 swaps); expert copies 1081 -> 1081 (0 loaned after); 1441 MiB free, 5334.00 MiB paid mapped, 0.00 MiB to map; copy set d848e98c27e3f86b
+basalt inkling2: probe placement: rebalance at 7168 (1 swaps): 2104 spilled, 1104 on the peer, 1081 copied to the main card (561 of them also on the peer), 480 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1639
+basalt inkling2: elastic spill: rebalance at 7168 (1 swaps); expert copies 1081 -> 1081 (0 loaned after); 1441 MiB free, 5334.00 MiB paid mapped, 0.00 MiB to map; copy set 250d3955e35ed2cf
+basalt inkling2: probe placement: cache grow to 9100 positions at 7281: 2104 spilled, 1104 on the peer, 1075 copied to the main card (556 of them also on the peer), 481 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1639
+basalt inkling2: elastic spill: cache grow to 9100 positions at 7281; expert copies 1081 -> 1075 (0 loaned after); 1441 MiB free, 5302.00 MiB paid mapped, 32.00 MiB to map; copy set 8f28f955a325ada5
+basalt inkling2: probe placement: rebalance at 7424 (1 swaps): 2104 spilled, 1104 on the peer, 1075 copied to the main card (555 of them also on the peer), 480 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1640
+basalt inkling2: elastic spill: rebalance at 7424 (1 swaps); expert copies 1075 -> 1075 (0 loaned after); 1441 MiB free, 5302.00 MiB paid mapped, 0.00 MiB to map; copy set 26ab6df658b3a64d
+basalt inkling2: probe placement: rebalance at 7680 (1 swaps): 2104 spilled, 1104 on the peer, 1075 copied to the main card (555 of them also on the peer), 480 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1640
+basalt inkling2: elastic spill: rebalance at 7680 (1 swaps); expert copies 1075 -> 1075 (0 loaned after); 1441 MiB free, 5302.00 MiB paid mapped, 0.00 MiB to map; copy set ced3079d1ee737e7
+basalt inkling2: probe placement: rebalance at 7936 (1 swaps): 2104 spilled, 1104 on the peer, 1075 copied to the main card (555 of them also on the peer), 480 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1640
+basalt inkling2: elastic spill: rebalance at 7936 (1 swaps); expert copies 1075 -> 1075 (0 loaned after); 1441 MiB free, 5302.00 MiB paid mapped, 0.00 MiB to map; copy set 988e6ed5b9c7234d
+basalt inkling2: probe placement: rebalance at 8192 (1 swaps): 2104 spilled, 1104 on the peer, 1075 copied to the main card (555 of them also on the peer), 480 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1640
+basalt inkling2: elastic spill: rebalance at 8192 (1 swaps); expert copies 1075 -> 1075 (0 loaned after); 1441 MiB free, 5302.00 MiB paid mapped, 0.00 MiB to map; copy set a2d8e3dd2383b42d
+basalt serve: prompt 112 tokens = 0 reused + 112 read in 29 ms (3825.0 tok/s), net read in 0 ms (3547671.8 tok/s), 8192 generated in 34901 ms (234.7 tok/s), drafts accepted 6911 of 7213, 1 checkpoints
+basalt serve: decode expert cache hit rate: 98.5% (3212505 hits / 3261696 lookups)
+basalt serve: conversation cache: the outgoing conversation of 8303 tokens went to RAM (338 MiB) in 279 ms
+basalt batch: slot 0 takes 0 tokens (copied in 0.5 ms)
+basalt inkling2: probe placement: rebalance at 256 (64 swaps): 2104 spilled, 1104 on the peer, 1075 copied to the main card (570 of them also on the peer), 495 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1651
+basalt inkling2: elastic spill: rebalance at 256 (64 swaps); expert copies 1075 -> 1075 (0 loaned after); 1589 MiB free, 5302.00 MiB paid mapped, 0.00 MiB to map; copy set 51766efc7bbd4b01
+basalt inkling2: probe placement: rebalance at 512 (64 swaps): 2104 spilled, 1104 on the peer, 1075 copied to the main card (604 of them also on the peer), 529 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1654
+basalt inkling2: elastic spill: rebalance at 512 (64 swaps); expert copies 1075 -> 1075 (0 loaned after); 1589 MiB free, 5302.00 MiB paid mapped, 0.00 MiB to map; copy set acf0d79c33265c6b
+basalt inkling2: probe placement: rebalance at 768 (64 swaps): 2104 spilled, 1104 on the peer, 1075 copied to the main card (628 of them also on the peer), 553 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1654
+basalt inkling2: elastic spill: rebalance at 768 (64 swaps); expert copies 1075 -> 1075 (0 loaned after); 1589 MiB free, 5302.00 MiB paid mapped, 0.00 MiB to map; copy set a86459e321a517c5
+basalt inkling2: probe placement: rebalance at 1024 (64 swaps): 2104 spilled, 1104 on the peer, 1075 copied to the main card (639 of them also on the peer), 564 only in RAM: 0 from the hottest quarter, hottest rank 1105, mean rank 1661
+basalt inkling2: elastic spill: rebalance at 1024 (64 swaps); expert copies 1075 -> 1075 (0 loaned after); 1589 MiB free, 5302.00 MiB paid mapped, 0.00 MiB to map; copy set 846ef97e89d4b86d
+basalt serve: prompt 21 tokens = 0 reused + 21 read in 299 ms (70.1 tok/s), net read in 1 ms (31417.5 tok/s), 1200 generated in 14303 ms (83.9 tok/s), drafts accepted 543 of 1034, 1 checkpoints
+basalt serve: decode expert cache hit rate: 97.6% (633965 hits / 649344 lookups)
+basalt inkling2: experts: 4618752 decode lookups, 95.99% on the card, 85435 on GPU 1, 99792 on the CPU
