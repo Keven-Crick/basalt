@@ -1,6 +1,6 @@
 Raw logs for basalt pull requests #3093, #3095, #3097 and #3138.
 
-Paths are shortened and GPU UUIDs removed; nothing else is edited. `meta.json`, or the head of each `slots` JSON, holds the
+Paths are shortened, GPU UUIDs removed and build names replaced (`baseline`, `main`, `candidate`, `combined`); nothing else is edited. `meta.json`, or the head of each `slots` JSON, holds the
 revision, the full command, the power limits and the machine's load. File names carry the run order.
 
 - `3138/abba-above`, `abba-below`: the final runs, main-card reserve 1,536 and 2,304 MiB.
