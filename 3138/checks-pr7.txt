@@ -8,6 +8,6 @@ platform boundary: ok
 exit 0
 $ python3 tools/check_file_lines.py
 exit 0
-$ python3 tools/check_spills.py build
+$ python3 tools/check_spills.py build  # filtered cuobjdump: sm_120 only (sm_80/86/89 stripped; see README.md)
 kernel stack frames within baseline (2966 inspected, mode: demangled)
 exit 0
